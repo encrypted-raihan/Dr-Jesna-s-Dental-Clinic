@@ -1,1328 +1,1482 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr. Jesna's Dental Care — Bringing Life to Your Smile</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Jesna's Dental Care — Bringing Life to Your Smile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--eggshell);
+      color: #21403d;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
-  :root {
-    --ivory: #f5f0e8;
-    --cream: #ece5d6;
-    --teal: #1a6b6b;
-    --teal-light: #2a9090;
-    --gold: #c9a84c;
-    --dark: #0d1a1a;
-    --mid: #2c4040;
-    --text-light: #6b8080;
-  }
+    :root{
+      --eggshell: #faf3dd;
+      --tea-green: #c8d5b9;
+      --muted-teal: #8fc0a9;
+      --tropical-teal: #68b0ab;
+      --dusty-rose: #cc8b86;
 
-  html { scroll-behavior: smooth; }
+      --bg: #faf3dd;
+      --surface: rgba(250, 243, 221, 0.8);
+      --surface-2: rgba(143, 192, 169, 0.12);
+      --surface-3: rgba(104, 176, 171, 0.12);
+      --text: #23413e;
+      --muted: rgba(35, 65, 62, 0.72);
+      --line: rgba(35, 65, 62, 0.12);
+      --shadow: 0 18px 55px rgba(35, 65, 62, 0.10);
+      --shadow-2: 0 24px 70px rgba(204, 139, 134, 0.16);
+    }
 
-  body {
-    background: var(--dark);
-    color: var(--ivory);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-    cursor: none;
-  }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    button, a { -webkit-tap-highlight-color: transparent; }
 
-  /* Custom cursor */
-  .cursor {
-    position: fixed;
-    width: 12px; height: 12px;
-    background: var(--gold);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
-    mix-blend-mode: difference;
-  }
-  .cursor-ring {
-    position: fixed;
-    width: 44px; height: 44px;
-    border: 1px solid rgba(201,168,76,0.5);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: transform 0.15s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
-  }
-  body:hover .cursor { opacity: 1; }
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
 
-  /* ── CANVAS ── */
-  #bg-canvas {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
+    .section {
+      position: relative;
+      padding: 96px 0;
+    }
 
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 28px 60px;
-    mix-blend-mode: normal;
-  }
-  nav::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(13,26,26,0.8), transparent);
-    pointer-events: none;
-  }
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    color: var(--ivory);
-    text-transform: uppercase;
-    z-index: 1;
-  }
-  .nav-logo span { color: var(--gold); }
-  .nav-links {
-    display: flex;
-    gap: 40px;
-    list-style: none;
-    z-index: 1;
-  }
-  .nav-links a {
-    color: rgba(245,240,232,0.65);
-    text-decoration: none;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: color 0.3s;
-  }
-  .nav-links a:hover { color: var(--gold); }
-  .nav-cta {
-    z-index: 1;
-    background: none;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 10px 24px;
-    cursor: none;
-    transition: background 0.3s, color 0.3s;
-  }
-  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
 
-  /* ── HERO ── */
-  #hero {
-    position: relative;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    z-index: 1;
-  }
-  .hero-inner {
-    text-align: center;
-    position: relative;
-    z-index: 2;
-  }
-  .hero-eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 28px;
-    opacity: 0;
-    animation: fadeUp 1s 0.3s forwards;
-  }
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(4rem, 10vw, 9rem);
-    font-weight: 300;
-    line-height: 0.9;
-    color: var(--ivory);
-    letter-spacing: -0.02em;
-    opacity: 0;
-    animation: fadeUp 1.2s 0.5s forwards;
-  }
-  .hero-title em {
-    font-style: italic;
-    color: var(--gold);
-    display: block;
-  }
-  .hero-sub {
-    font-size: 0.85rem;
-    letter-spacing: 0.12em;
-    color: var(--text-light);
-    margin-top: 32px;
-    text-transform: uppercase;
-    opacity: 0;
-    animation: fadeUp 1s 0.9s forwards;
-  }
-  .hero-scroll {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    opacity: 0;
-    animation: fadeIn 1s 1.6s forwards;
-  }
-  .hero-scroll span {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-light);
-  }
-  .scroll-line {
-    width: 1px;
-    height: 60px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
+    .title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--text);
+      font-size: clamp(2.4rem, 6vw, 5.2rem);
+      letter-spacing: -0.03em;
+    }
 
-  /* 3D floating teeth canvas */
-  #teeth-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    opacity: 0.7;
-  }
+    .title em { color: var(--tropical-teal); font-style: italic; }
 
-  /* ── MARQUEE ── */
-  .marquee-wrap {
-    position: relative;
-    z-index: 2;
-    overflow: hidden;
-    border-top: 1px solid rgba(201,168,76,0.2);
-    border-bottom: 1px solid rgba(201,168,76,0.2);
-    padding: 18px 0;
-    background: rgba(13,26,26,0.6);
-    backdrop-filter: blur(10px);
-  }
-  .marquee-track {
-    display: flex;
-    white-space: nowrap;
-    animation: marquee 24s linear infinite;
-  }
-  .marquee-item {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    padding: 0 32px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    font-style: italic;
-    color: rgba(245,240,232,0.45);
-    letter-spacing: 0.08em;
-  }
-  .marquee-dot {
-    width: 5px; height: 5px;
-    background: var(--gold);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
+    .lead {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 62ch;
+    }
 
-  /* ── SECTIONS ── */
-  section {
-    position: relative;
-    z-index: 2;
-  }
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(250, 243, 221, 0.84);
+      border-bottom: 1px solid rgba(35, 65, 62, 0.08);
+    }
 
-  /* ── ABOUT ── */
-  #about {
-    padding: 130px 60px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 100px;
-    align-items: center;
-    background: var(--dark);
-  }
-  .about-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 24px;
-  }
-  .about-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 4vw, 4rem);
-    font-weight: 300;
-    line-height: 1.1;
-    color: var(--ivory);
-    margin-bottom: 32px;
-  }
-  .about-title em { font-style: italic; color: var(--gold); }
-  .about-body {
-    font-size: 0.95rem;
-    line-height: 1.85;
-    color: var(--text-light);
-    max-width: 480px;
-  }
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: rgba(201,168,76,0.15);
-    border: 1px solid rgba(201,168,76,0.15);
-    margin-top: 56px;
-  }
-  .stat-box {
-    background: var(--dark);
-    padding: 36px 32px;
-    transition: background 0.3s;
-  }
-  .stat-box:hover { background: rgba(26,107,107,0.2); }
-  .stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 3.2rem;
-    font-weight: 300;
-    color: var(--ivory);
-    line-height: 1;
-  }
-  .stat-num span { color: var(--gold); font-size: 1.8rem; }
-  .stat-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-light);
-    margin-top: 8px;
-  }
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
 
-  /* 3D visual right panel */
-  .about-visual {
-    position: relative;
-    height: 560px;
-  }
-  .about-visual canvas {
-    width: 100% !important;
-    height: 100% !important;
-  }
-  .about-badge {
-    position: absolute;
-    bottom: 30px;
-    left: 30px;
-    background: rgba(13,26,26,0.85);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(201,168,76,0.3);
-    padding: 20px 28px;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--ivory);
-  }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
 
-  /* ── SERVICES ── */
-  #services {
-    padding: 130px 60px;
-    background: linear-gradient(180deg, var(--dark) 0%, #091414 100%);
-  }
-  .section-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 80px;
-  }
-  .section-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 4.5vw, 4.5rem);
-    font-weight: 300;
-    line-height: 1.05;
-    color: var(--ivory);
-  }
-  .section-title em { font-style: italic; color: var(--gold); }
-  .section-count {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 6rem;
-    font-weight: 300;
-    color: rgba(201,168,76,0.08);
-    line-height: 1;
-  }
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(201,168,76,0.1);
-  }
-  .service-card {
-    background: #091414;
-    padding: 52px 44px;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.4s;
-    cursor: none;
-  }
-  .service-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 100%; height: 3px;
-    background: linear-gradient(90deg, var(--teal), var(--gold));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.5s ease;
-  }
-  .service-card:hover { background: rgba(26,107,107,0.12); }
-  .service-card:hover::before { transform: scaleX(1); }
-  .service-icon {
-    width: 56px; height: 56px;
-    margin-bottom: 32px;
-  }
-  .service-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.9rem;
-    color: var(--gold);
-    letter-spacing: 0.1em;
-    margin-bottom: 16px;
-  }
-  .service-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.7rem;
-    font-weight: 300;
-    color: var(--ivory);
-    margin-bottom: 16px;
-    line-height: 1.2;
-  }
-  .service-desc {
-    font-size: 0.83rem;
-    line-height: 1.75;
-    color: var(--text-light);
-  }
-  .service-arrow {
-    position: absolute;
-    bottom: 36px; right: 36px;
-    width: 36px; height: 36px;
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-size: 1rem;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.3s, transform 0.3s;
-  }
-  .service-card:hover .service-arrow { opacity: 1; transform: translateY(0); }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--tropical-teal), var(--dusty-rose));
+      box-shadow: var(--shadow);
+      position: relative;
+      flex: 0 0 auto;
+    }
 
-  /* ── PARALLAX QUOTE ── */
-  #quote-section {
-    position: relative;
-    height: 80vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .quote-bg {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #0a2020 0%, #091414 50%, #051010 100%);
-  }
-  .quote-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-  .quote-inner {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding: 0 60px;
-    max-width: 1000px;
-  }
-  .quote-mark {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 8rem;
-    line-height: 0.5;
-    color: var(--gold);
-    opacity: 0.3;
-    display: block;
-    margin-bottom: 20px;
-  }
-  .quote-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 300;
-    font-style: italic;
-    line-height: 1.25;
-    color: var(--ivory);
-  }
-  .quote-attr {
-    margin-top: 32px;
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 10px 12px 11px 12px;
+      border: 1.5px solid rgba(250, 243, 221, 0.92);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+      transform: rotate(-8deg);
+    }
 
-  /* ── TESTIMONIALS ── */
-  #testimonials {
-    padding: 130px 60px;
-    background: var(--dark);
-  }
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-    margin-top: 70px;
-  }
-  .testi-card {
-    border: 1px solid rgba(201,168,76,0.12);
-    padding: 44px 36px;
-    position: relative;
-    background: rgba(26,107,107,0.05);
-    transition: border-color 0.3s, background 0.3s;
-    cursor: none;
-  }
-  .testi-card:hover {
-    border-color: rgba(201,168,76,0.3);
-    background: rgba(26,107,107,0.1);
-  }
-  .testi-stars {
-    color: var(--gold);
-    font-size: 0.85rem;
-    letter-spacing: 3px;
-    margin-bottom: 24px;
-  }
-  .testi-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    font-style: italic;
-    line-height: 1.65;
-    color: rgba(245,240,232,0.8);
-    margin-bottom: 28px;
-  }
-  .testi-author {
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-  .testi-loc {
-    font-size: 0.68rem;
-    color: var(--text-light);
-    margin-top: 4px;
-    letter-spacing: 0.08em;
-  }
+    .brand-text {
+      min-width: 0;
+    }
 
-  /* ── LOCATION ── */
-  #location {
-    padding: 130px 60px;
-    background: #091414;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 100px;
-    align-items: center;
-  }
-  .location-info .about-label { margin-bottom: 20px; }
-  .location-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 4vw, 4rem);
-    font-weight: 300;
-    color: var(--ivory);
-    line-height: 1.1;
-    margin-bottom: 40px;
-  }
-  .location-title em { font-style: italic; color: var(--gold); }
-  .info-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 24px 0;
-    border-bottom: 1px solid rgba(201,168,76,0.1);
-  }
-  .info-row:first-of-type { border-top: 1px solid rgba(201,168,76,0.1); }
-  .info-icon {
-    width: 36px; height: 36px;
-    flex-shrink: 0;
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-size: 0.85rem;
-  }
-  .info-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-light);
-    margin-bottom: 6px;
-  }
-  .info-value {
-    font-size: 0.92rem;
-    color: var(--ivory);
-    line-height: 1.6;
-  }
-  .map-visual {
-    position: relative;
-    height: 480px;
-    border: 1px solid rgba(201,168,76,0.15);
-    overflow: hidden;
-  }
-  #map-canvas { width: 100%; height: 100%; }
+    .brand-text strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
 
-  /* ── BOOK ── */
-  #book {
-    padding: 130px 60px;
-    background: linear-gradient(135deg, var(--teal) 0%, #0d2a2a 100%);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  #book::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
-      radial-gradient(circle at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%);
-  }
-  .book-inner { position: relative; z-index: 2; }
-  .book-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: rgba(201,168,76,0.7);
-    margin-bottom: 24px;
-  }
-  .book-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3rem, 6vw, 6rem);
-    font-weight: 300;
-    color: var(--ivory);
-    line-height: 1.05;
-    margin-bottom: 40px;
-  }
-  .book-title em { font-style: italic; color: var(--gold); }
-  .book-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--gold);
-    color: var(--dark);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 20px 52px;
-    border: none;
-    cursor: none;
-    transition: transform 0.3s, box-shadow 0.3s;
-    text-decoration: none;
-  }
-  .book-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 20px 60px rgba(201,168,76,0.3);
-  }
-  .book-phone {
-    margin-top: 40px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-style: italic;
-    color: rgba(245,240,232,0.5);
-  }
-  .book-phone a {
-    color: var(--ivory);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-  .book-phone a:hover { color: var(--gold); }
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
 
-  /* ── FOOTER ── */
-  footer {
-    padding: 60px;
-    background: var(--dark);
-    border-top: 1px solid rgba(201,168,76,0.1);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ivory);
-  }
-  .footer-logo span { color: var(--gold); }
-  .footer-copy {
-    font-size: 0.7rem;
-    color: var(--text-light);
-    letter-spacing: 0.08em;
-  }
-  .footer-tagline {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 0.9rem;
-    color: rgba(245,240,232,0.4);
-  }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
 
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
-    50% { opacity: 1; transform: scaleY(1); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0px) rotateY(0deg); }
-    50% { transform: translateY(-20px) rotateY(180deg); }
-  }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
 
-  /* ── SCROLL REVEAL ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    .nav-links a:hover { color: var(--dusty-rose); }
 
-  /* ── 3D PERSPECTIVE CARDS ── */
-  .perspective-wrap {
-    perspective: 1200px;
-  }
-  .tilt-card {
-    transform-style: preserve-3d;
-    transition: transform 0.2s;
-  }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-  /* Particle overlay */
-  #particle-canvas {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.35;
-  }
-</style>
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--tropical-teal), var(--dusty-rose));
+      color: #fff;
+      box-shadow: var(--shadow-2);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: rgba(104, 176, 171, 0.10);
+      color: var(--text);
+      border: 1px solid rgba(35, 65, 62, 0.10);
+    }
+
+    .burger {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(35, 65, 62, 0.12);
+      background: rgba(255,255,255,0.32);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text);
+      position: relative;
+      transition: transform 0.2s ease, top 0.2s ease, opacity 0.2s ease;
+    }
+
+    .burger span::before { position: absolute; top: -6px; left: 0; }
+    .burger span::after { position: absolute; top: 6px; left: 0; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 56px 0 28px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(104,176,171,0.17) 0, transparent 32%),
+        radial-gradient(circle at 80% 20%, rgba(204,139,134,0.18) 0, transparent 30%),
+        linear-gradient(180deg, #faf3dd 0%, #f7edd1 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 280px;
+      height: 280px;
+      background: rgba(143, 192, 169, 0.14);
+      left: -60px;
+      top: 120px;
+    }
+
+    .hero::after {
+      width: 360px;
+      height: 360px;
+      background: rgba(204, 139, 134, 0.12);
+      right: -120px;
+      bottom: -120px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      min-height: calc(100vh - 76px);
+      padding: 36px 0 72px;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(3.6rem, 10vw, 7.8rem);
+      line-height: 0.9;
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero-title em {
+      display: block;
+      color: var(--tropical-teal);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.04rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.42);
+      border: 1px solid rgba(35, 65, 62, 0.08);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 420px;
+    }
+
+    .hero-card {
+      width: min(100%, 430px);
+      aspect-ratio: 1/1;
+      border-radius: 34px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.60), rgba(143,192,169,0.10)),
+        linear-gradient(180deg, rgba(250,243,221,0.94), rgba(250,243,221,0.82));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(35, 65, 62, 0.10);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 26px;
+      border: 1px dashed rgba(35, 65, 62, 0.10);
+    }
+
+    .tooth-graphic {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tooth-graphic svg {
+      width: min(72%, 280px);
+      height: auto;
+      filter: drop-shadow(0 18px 30px rgba(35,65,62,0.10));
+    }
+
+    .hero-card-badge {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      background: rgba(250,243,221,0.8);
+      border: 1px solid rgba(35, 65, 62, 0.10);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font-weight: 600;
+    }
+
+    .hero-card-badge strong { color: var(--dusty-rose); }
+
+    /* MARQUEE */
+    .marquee {
+      overflow: hidden;
+      border-top: 1px solid rgba(35, 65, 62, 0.08);
+      border-bottom: 1px solid rgba(35, 65, 62, 0.08);
+      background: rgba(104,176,171,0.07);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px;
+      white-space: nowrap;
+      color: var(--muted);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dusty-rose);
+      box-shadow: 0 0 0 6px rgba(204,139,134,0.12);
+      flex: 0 0 auto;
+    }
+
+    /* ABOUT */
+    .about {
+      background: linear-gradient(180deg, #faf3dd 0%, #f7eed7 100%);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .card {
+      border-radius: 28px;
+      background: rgba(255,255,255,0.46);
+      border: 1px solid rgba(35, 65, 62, 0.10);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .about-copy {
+      padding: 10px 2px;
+    }
+
+    .stats {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(143,192,169,0.14);
+      border: 1px solid rgba(35,65,62,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--text);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .stat span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .about-visual {
+      min-height: 420px;
+      position: relative;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(104,176,171,0.16), transparent 34%),
+        radial-gradient(circle at 70% 70%, rgba(204,139,134,0.18), transparent 38%),
+        linear-gradient(145deg, rgba(104,176,171,0.12), rgba(250,243,221,0.78));
+    }
+
+    .about-figure {
+      height: 100%;
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .about-figure .ring {
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      border: 1px dashed rgba(35,65,62,0.12);
+    }
+
+    .about-figure .halo {
+      position: absolute;
+      inset: 24%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250,243,221,0.92) 0%, rgba(250,243,221,0.10) 68%, transparent 70%);
+      box-shadow: inset 0 0 0 1px rgba(35,65,62,0.08);
+    }
+
+    .about-figure svg {
+      width: min(70%, 300px);
+      z-index: 1;
+      filter: drop-shadow(0 24px 35px rgba(35,65,62,0.14));
+    }
+
+    .badge {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(250,243,221,0.86);
+      border: 1px solid rgba(35,65,62,0.10);
+      color: var(--text);
+      font-style: italic;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* SERVICES */
+    .services {
+      background: linear-gradient(180deg, #f7eed7 0%, #f4e7c7 100%);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .section-head .title-wrap {
+      max-width: 760px;
+    }
+
+    .count {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(4rem, 10vw, 7rem);
+      line-height: 0.8;
+      color: rgba(35,65,62,0.08);
+      font-weight: 400;
+      user-select: none;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service {
+      padding: 28px;
+      background: rgba(250,243,221,0.9);
+      border: 1px solid rgba(35,65,62,0.10);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service:hover { transform: translateY(-3px); border-color: rgba(204,139,134,0.30); }
+
+    .service::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--muted-teal), var(--dusty-rose));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .service:hover::after { transform: scaleX(1); }
+
+    .service svg {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 22px;
+    }
+
+    .service .num {
+      color: var(--dusty-rose);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .service h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      line-height: 1.05;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .service p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+
+    /* QUOTE */
+    .quote {
+      background:
+        linear-gradient(180deg, rgba(104,176,171,0.10), rgba(204,139,134,0.08)),
+        linear-gradient(180deg, #f4e7c7 0%, #faf3dd 100%);
+    }
+
+    .quote-box {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .quote-mark {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(5rem, 12vw, 8rem);
+      line-height: 0.5;
+      color: var(--dusty-rose);
+      opacity: 0.4;
+      margin-bottom: 10px;
+    }
+
+    .quote-text {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.9rem, 4.8vw, 3.8rem);
+      font-style: italic;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .quote-attr {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+      font-weight: 700;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      background: linear-gradient(180deg, #faf3dd 0%, #f6edd2 100%);
+    }
+
+    .testimonials-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 30px;
+    }
+
+    .testi {
+      padding: 26px;
+      background: rgba(255,255,255,0.45);
+      border: 1px solid rgba(35,65,62,0.10);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      min-height: 220px;
+    }
+
+    .stars {
+      color: var(--dusty-rose);
+      letter-spacing: 0.18em;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .testi p {
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 0.97rem;
+      margin-bottom: 20px;
+    }
+
+    .author {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--tropical-teal);
+    }
+
+    .loc {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* LOCATION */
+    .location {
+      background: linear-gradient(180deg, #f6edd2 0%, #f4e7c7 100%);
+    }
+
+    .location-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .info-card {
+      padding: 28px;
+      background: rgba(250,243,221,0.9);
+      border: 1px solid rgba(35,65,62,0.10);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-row {
+      display: flex;
+      gap: 14px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(35,65,62,0.08);
+    }
+
+    .info-row:first-of-type { border-top: 0; padding-top: 0; }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(143,192,169,0.18);
+      border: 1px solid rgba(35,65,62,0.08);
+      flex: 0 0 auto;
+      font-size: 1rem;
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .info-value {
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .map {
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(104,176,171,0.18), rgba(204,139,134,0.12)),
+        rgba(250,243,221,0.8);
+    }
+
+    .map-inner {
+      position: absolute;
+      inset: 22px;
+      border-radius: 24px;
+      border: 1px solid rgba(35,65,62,0.10);
+      background:
+        linear-gradient(rgba(35,65,62,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35,65,62,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-color: rgba(250,243,221,0.60);
+    }
+
+    .pin {
+      position: absolute;
+      left: 46%;
+      top: 48%;
+      width: 18px;
+      height: 18px;
+      background: var(--dusty-rose);
+      border-radius: 50%;
+      box-shadow: 0 0 0 12px rgba(204,139,134,0.14), 0 0 0 24px rgba(204,139,134,0.08);
+    }
+
+    .map-label {
+      position: absolute;
+      left: calc(46% + 28px);
+      top: calc(48% - 14px);
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(250,243,221,0.92);
+      border: 1px solid rgba(35,65,62,0.10);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font-size: 0.84rem;
+      max-width: 220px;
+    }
+
+    .map-label strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--dusty-rose);
+    }
+
+    /* BOOK */
+    .book {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(250,243,221,0.30), transparent 34%),
+        linear-gradient(135deg, var(--muted-teal), var(--tropical-teal));
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .book .eyebrow,
+    .book .lead,
+    .book .title {
+      color: #fff;
+    }
+
+    .book .eyebrow { color: rgba(255,255,255,0.82); }
+
+    .book-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .book .btn-primary {
+      background: #faf3dd;
+      color: var(--text);
+      box-shadow: 0 20px 50px rgba(35,65,62,0.14);
+    }
+
+    .book-phone {
+      margin-top: 22px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .book-phone a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.45);
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 26px 0 34px;
+      border-top: 1px solid rgba(35,65,62,0.08);
+      background: #faf3dd;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-brand span { color: var(--dusty-rose); }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ANIMATIONS */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* MOBILE */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split,
+      .location-grid,
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        min-height: auto;
+        padding: 22px 0 52px;
+        gap: 24px;
+      }
+
+      .hero-visual {
+        min-height: 340px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .count { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .nav-links,
+      .nav-actions .btn-ghost {
+        display: none;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+
+      .nav.open .nav-links {
+        display: flex;
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 76px;
+        padding: 16px;
+        border-radius: 24px;
+        background: rgba(250,243,221,0.98);
+        border: 1px solid rgba(35,65,62,0.10);
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .nav.open .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 13vw, 4.6rem);
+      }
+
+      .hero-sub {
+        font-size: 0.96rem;
+      }
+
+      .hero-card {
+        aspect-ratio: 4 / 3;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .service {
+        min-height: auto;
+      }
+
+      .service h3 {
+        font-size: 1.5rem;
+      }
+
+      .map-label {
+        left: 18px;
+        right: 18px;
+        top: auto;
+        bottom: 18px;
+        max-width: none;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand-text strong {
+        font-size: 1.32rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container,
+      .nav-inner,
+      .footer-inner {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-meta {
+        gap: 8px;
+      }
+
+      .pill {
+        font-size: 0.74rem;
+      }
+
+      .marquee-item {
+        padding: 16px 18px;
+        font-size: 1rem;
+      }
+
+      .info-row {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none; }
+      .reveal { transition: none; transform: none; opacity: 1; }
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" aria-label="Dr. Jesna's Dental Care home">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div class="brand-text">
+          <strong>Dr. Jesna's</strong>
+          <span>Dental Care</span>
+        </div>
+      </a>
 
-<!-- Background canvas (particles + glow) -->
-<canvas id="particle-canvas"></canvas>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#location">Find Us</a></li>
+      </ul>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Dr. <span>Jesna's</span> Dental Care</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#testimonials">Reviews</a></li>
-    <li><a href="#location">Find Us</a></li>
-  </ul>
-  <button class="nav-cta">Book Now</button>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <canvas id="teeth-canvas"></canvas>
-  <div class="hero-inner">
-    <p class="hero-eyebrow">Kollam · Kerala · Est. 2018</p>
-    <h1 class="hero-title">
-      Bringing Life<br><em>To Your Smile</em>
-    </h1>
-    <p class="hero-sub">Advanced dental care with a gentle touch</p>
-  </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track" id="marqueeTrack">
-    <!-- items duplicated by JS -->
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="reveal">
-    <p class="about-label">Who We Are</p>
-    <h2 class="about-title">Dentistry as an<br><em>Art & Science</em></h2>
-    <p class="about-body">
-      Dr. Jesna's Dental Care offers compassionate, state-of-the-art dentistry in the heart of Kollam. Every patient receives personalised attention in a calm, welcoming environment — because we believe a healthy smile transforms lives.
-    </p>
-    <div class="about-stats">
-      <div class="stat-box">
-        <div class="stat-num">2k<span>+</span></div>
-        <div class="stat-label">Happy Patients</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">7<span>+</span></div>
-        <div class="stat-label">Years Experience</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">12<span>+</span></div>
-        <div class="stat-label">Treatments Offered</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">4.9<span>★</span></div>
-        <div class="stat-label">Patient Rating</div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#book">Book Now</a>
+        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+        </button>
       </div>
     </div>
-  </div>
-  <div class="about-visual reveal">
-    <canvas id="tooth3d"></canvas>
-    <div class="about-badge">"Your comfort is our priority"</div>
-  </div>
-</section>
+  </header>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="section-header reveal">
-    <div>
-      <p class="section-label">What We Offer</p>
-      <h2 class="section-title">Our <em>Treatments</em></h2>
-    </div>
-    <div class="section-count">06</div>
-  </div>
-  <div class="services-grid">
-    <div class="service-card tilt-card reveal perspective-wrap">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="28" cy="28" r="27" stroke="#c9a84c" stroke-width="0.5"/>
-        <path d="M20 36 C20 28 28 20 28 20 C28 20 36 28 36 36 C36 40 20 40 20 36Z" stroke="#2a9090" stroke-width="1.5" fill="none"/>
-        <circle cx="28" cy="20" r="3" fill="#c9a84c" opacity="0.4"/>
-      </svg>
-      <div class="service-num">01</div>
-      <h3 class="service-name">General Dentistry</h3>
-      <p class="service-desc">Routine check-ups, cleanings, fillings and preventive care to keep your smile healthy year-round.</p>
-      <div class="service-arrow">→</div>
-    </div>
-    <div class="service-card tilt-card reveal perspective-wrap">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none">
-        <circle cx="28" cy="28" r="27" stroke="#c9a84c" stroke-width="0.5"/>
-        <rect x="18" y="22" width="20" height="16" rx="2" stroke="#2a9090" stroke-width="1.5" fill="none"/>
-        <path d="M22 22 V18 C22 16 26 14 28 14 C30 14 34 16 34 18 V22" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-      </svg>
-      <div class="service-num">02</div>
-      <h3 class="service-name">Cosmetic Dentistry</h3>
-      <p class="service-desc">Veneers, whitening, bonding and smile makeovers — because you deserve a smile that dazzles.</p>
-      <div class="service-arrow">→</div>
-    </div>
-    <div class="service-card tilt-card reveal perspective-wrap">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none">
-        <circle cx="28" cy="28" r="27" stroke="#c9a84c" stroke-width="0.5"/>
-        <line x1="28" y1="14" x2="28" y2="42" stroke="#2a9090" stroke-width="1.5"/>
-        <line x1="14" y1="28" x2="42" y2="28" stroke="#c9a84c" stroke-width="1"/>
-        <circle cx="28" cy="28" r="6" stroke="#c9a84c" stroke-width="1" fill="none"/>
-      </svg>
-      <div class="service-num">03</div>
-      <h3 class="service-name">Root Canal Treatment</h3>
-      <p class="service-desc">Pain-free endodontic therapy using modern techniques — saving teeth, restoring comfort.</p>
-      <div class="service-arrow">→</div>
-    </div>
-    <div class="service-card tilt-card reveal perspective-wrap">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none">
-        <circle cx="28" cy="28" r="27" stroke="#c9a84c" stroke-width="0.5"/>
-        <path d="M18 38 L20 24 L28 18 L36 24 L38 38" stroke="#2a9090" stroke-width="1.5" fill="none"/>
-        <path d="M22 38 L22 30 Q28 26 34 30 L34 38" stroke="#c9a84c" stroke-width="1" fill="none"/>
-      </svg>
-      <div class="service-num">04</div>
-      <h3 class="service-name">Dental Implants</h3>
-      <p class="service-desc">Permanent, natural-looking replacements for missing teeth — restoring function and confidence.</p>
-      <div class="service-arrow">→</div>
-    </div>
-    <div class="service-card tilt-card reveal perspective-wrap">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none">
-        <circle cx="28" cy="28" r="27" stroke="#c9a84c" stroke-width="0.5"/>
-        <path d="M16 28 Q22 20 28 22 Q34 24 40 20" stroke="#2a9090" stroke-width="1.5" fill="none"/>
-        <path d="M16 34 Q22 26 28 28 Q34 30 40 26" stroke="#c9a84c" stroke-width="1" fill="none"/>
-      </svg>
-      <div class="service-num">05</div>
-      <h3 class="service-name">Orthodontics</h3>
-      <p class="service-desc">Braces and clear aligners for all ages — straightening smiles with precision and care.</p>
-      <div class="service-arrow">→</div>
-    </div>
-    <div class="service-card tilt-card reveal perspective-wrap">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none">
-        <circle cx="28" cy="28" r="27" stroke="#c9a84c" stroke-width="0.5"/>
-        <path d="M20 32 C20 26 24 22 28 22 C32 22 36 26 36 32 C36 36 32 38 28 38 C24 38 20 36 20 32Z" stroke="#2a9090" stroke-width="1.5" fill="none"/>
-        <path d="M24 30 Q28 26 32 30" stroke="#c9a84c" stroke-width="1" fill="none"/>
-      </svg>
-      <div class="service-num">06</div>
-      <h3 class="service-name">Paediatric Dentistry</h3>
-      <p class="service-desc">Gentle, fun and reassuring dental care designed specially for children — building healthy habits early.</p>
-      <div class="service-arrow">→</div>
-    </div>
-  </div>
-</section>
+  <main>
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Kollam · Kerala · Est. 2018</p>
+          <h1 class="hero-title">Bringing Life<br><em>To Your Smile</em></h1>
+          <p class="hero-sub">
+            Advanced dental care with a gentle touch, designed for comfort, clarity, and a calm patient experience.
+          </p>
 
-<!-- QUOTE -->
-<section id="quote-section">
-  <div class="quote-bg"></div>
-  <div class="quote-grid"></div>
-  <div class="quote-inner reveal">
-    <span class="quote-mark">"</span>
-    <p class="quote-text">A beautiful smile is a universal welcome — we make it possible with science, skill and genuine care.</p>
-    <p class="quote-attr">— Dr. Jesna, BDS · Kollam, Kerala</p>
-  </div>
-</section>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#book">Book an Appointment</a>
+            <a class="btn btn-ghost" href="#services">Explore Services</a>
+          </div>
 
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="section-header reveal">
-    <div>
-      <p class="section-label">Patient Stories</p>
-      <h2 class="section-title">Smiles <em>Transformed</em></h2>
-    </div>
-  </div>
-  <div class="testimonials-grid">
-    <div class="testi-card reveal">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"Dr. Jesna is incredibly gentle and thorough. My anxiety about dental visits completely disappeared after my first appointment here."</p>
-      <div class="testi-author">Sreelakshmi R.</div>
-      <div class="testi-loc">Kottarakkara, Kollam</div>
-    </div>
-    <div class="testi-card reveal">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"The clinic is spotlessly clean, the staff are warm and the treatment was painless. Finally found a dentist I trust completely!"</p>
-      <div class="testi-author">Arun Krishnan</div>
-      <div class="testi-loc">Punalur, Kollam</div>
-    </div>
-    <div class="testi-card reveal">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"My smile makeover was beyond what I imagined. Dr. Jesna listened to every concern and the result is absolutely stunning."</p>
-      <div class="testi-author">Priya Mohan</div>
-      <div class="testi-loc">Kalayapuram, Kollam</div>
-    </div>
-  </div>
-</section>
+          <div class="hero-meta">
+            <span class="pill">Gentle care</span>
+            <span class="pill">Modern treatment</span>
+            <span class="pill">Family-friendly</span>
+          </div>
+        </div>
 
-<!-- LOCATION -->
-<section id="location">
-  <div class="location-info reveal">
-    <p class="about-label">Find Us</p>
-    <h2 class="location-title">Visit Our<br><em>Clinic</em></h2>
-    <div class="info-row">
-      <div class="info-icon">📍</div>
-      <div>
-        <div class="info-label">Address</div>
-        <div class="info-value">Dr. Jesna's Dental Care<br>Kalayapuram, Kottarakkara<br>Kollam District, Kerala — 691521</div>
+        <div class="hero-visual reveal">
+          <div class="hero-card">
+            <div class="tooth-graphic" aria-hidden="true">
+              <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#68b0ab"/>
+                    <stop offset="100%" stop-color="#cc8b86"/>
+                  </linearGradient>
+                  <radialGradient id="g2" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#faf3dd" stop-opacity="0.15"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="150" cy="150" r="118" fill="url(#g2)" />
+                <circle cx="150" cy="150" r="128" stroke="url(#g1)" stroke-width="4" stroke-dasharray="7 10" opacity="0.35"/>
+                <path d="M150 62
+                         C190 62 221 90 221 133
+                         C221 170 208 182 204 208
+                         C200 231 191 245 176 245
+                         C165 245 159 233 155 221
+                         C152 212 150 203 150 196
+                         C150 203 148 212 145 221
+                         C141 233 135 245 124 245
+                         C109 245 100 231 96 208
+                         C92 182 79 170 79 133
+                         C79 90 110 62 150 62Z"
+                      fill="#faf3dd" stroke="url(#g1)" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M103 131 C116 114 134 108 150 108 C166 108 184 114 197 131" stroke="#8fc0a9" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="150" cy="96" r="9" fill="#cc8b86" opacity="0.95"/>
+              </svg>
+            </div>
+            <div class="hero-card-badge">Patient comfort <strong>first</strong></div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
     </div>
-    <div class="info-row">
-      <div class="info-icon">🕐</div>
-      <div>
-        <div class="info-label">Clinic Hours</div>
-        <div class="info-value">Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: By Appointment</div>
+
+    <section class="about section" id="about">
+      <div class="container split">
+        <div class="about-copy reveal">
+          <p class="eyebrow">Who We Are</p>
+          <h2 class="title">Dentistry as an<br><em>Art & Science</em></h2>
+          <p class="lead" style="margin-top: 22px;">
+            Dr. Jesna's Dental Care offers compassionate, state-of-the-art dentistry in the heart of Kollam.
+            Every patient receives personalized attention in a calm, welcoming environment because a healthy smile changes everything.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>2k+</strong>
+              <span>Happy Patients</span>
+            </div>
+            <div class="stat">
+              <strong>7+</strong>
+              <span>Years Experience</span>
+            </div>
+            <div class="stat">
+              <strong>12+</strong>
+              <span>Treatments Offered</span>
+            </div>
+            <div class="stat">
+              <strong>4.9★</strong>
+              <span>Patient Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual card reveal">
+          <div class="about-figure">
+            <div class="ring" aria-hidden="true"></div>
+            <div class="halo" aria-hidden="true"></div>
+            <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#68b0ab"/>
+                  <stop offset="100%" stop-color="#cc8b86"/>
+                </linearGradient>
+              </defs>
+              <path d="M150 55
+                       C191 55 224 84 224 129
+                       C224 164 209 180 205 205
+                       C201 230 192 246 177 246
+                       C166 246 159 234 155 222
+                       C152 214 150 205 150 197
+                       C150 205 148 214 145 222
+                       C141 234 134 246 123 246
+                       C108 246 99 230 95 205
+                       C91 180 76 164 76 129
+                       C76 84 109 55 150 55Z"
+                    fill="#faf3dd" stroke="url(#a1)" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M105 132 C117 116 135 109 150 109 C165 109 183 116 195 132" stroke="#8fc0a9" stroke-width="4" stroke-linecap="round"/>
+              <path d="M120 165 C132 156 168 156 180 165" stroke="#cc8b86" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="badge">"Your comfort is our priority"</div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="info-row">
-      <div class="info-icon">📞</div>
-      <div>
-        <div class="info-label">Phone</div>
-        <div class="info-value">+91 98765 43210</div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="title-wrap">
+            <p class="eyebrow">What We Offer</p>
+            <h2 class="title">Our <em>Treatments</em></h2>
+          </div>
+          <div class="count">06</div>
+        </div>
+
+        <div class="grid services-grid">
+          <article class="service reveal">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="#cc8b86" stroke-width="0.8"/>
+              <path d="M20 36 C20 28 28 20 28 20 C28 20 36 28 36 36 C36 40 20 40 20 36Z" stroke="#68b0ab" stroke-width="1.8" />
+              <circle cx="28" cy="20" r="3" fill="#cc8b86" opacity="0.65"/>
+            </svg>
+            <div class="num">01</div>
+            <h3>General Dentistry</h3>
+            <p>Routine check-ups, cleanings, fillings, and preventive care to keep your smile healthy year-round.</p>
+          </article>
+
+          <article class="service reveal">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="#cc8b86" stroke-width="0.8"/>
+              <rect x="18" y="22" width="20" height="16" rx="2" stroke="#68b0ab" stroke-width="1.8"/>
+              <path d="M22 22V18C22 16 26 14 28 14C30 14 34 16 34 18V22" stroke="#cc8b86" stroke-width="1.8"/>
+            </svg>
+            <div class="num">02</div>
+            <h3>Cosmetic Dentistry</h3>
+            <p>Veneers, whitening, bonding, and smile makeovers built around a clean, natural-looking result.</p>
+          </article>
+
+          <article class="service reveal">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="#cc8b86" stroke-width="0.8"/>
+              <line x1="28" y1="14" x2="28" y2="42" stroke="#68b0ab" stroke-width="1.8"/>
+              <line x1="14" y1="28" x2="42" y2="28" stroke="#cc8b86" stroke-width="1.2"/>
+              <circle cx="28" cy="28" r="6" stroke="#cc8b86" stroke-width="1.2"/>
+            </svg>
+            <div class="num">03</div>
+            <h3>Root Canal Treatment</h3>
+            <p>Pain-conscious endodontic therapy using modern techniques to save teeth and restore comfort.</p>
+          </article>
+
+          <article class="service reveal">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="#cc8b86" stroke-width="0.8"/>
+              <path d="M18 38L20 24L28 18L36 24L38 38" stroke="#68b0ab" stroke-width="1.8"/>
+              <path d="M22 38V30Q28 26 34 30V38" stroke="#cc8b86" stroke-width="1.2"/>
+            </svg>
+            <div class="num">04</div>
+            <h3>Dental Implants</h3>
+            <p>Permanent, natural-looking replacements for missing teeth that restore function and confidence.</p>
+          </article>
+
+          <article class="service reveal">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="#cc8b86" stroke-width="0.8"/>
+              <path d="M16 28Q22 20 28 22Q34 24 40 20" stroke="#68b0ab" stroke-width="1.8"/>
+              <path d="M16 34Q22 26 28 28Q34 30 40 26" stroke="#cc8b86" stroke-width="1.2"/>
+            </svg>
+            <div class="num">05</div>
+            <h3>Orthodontics</h3>
+            <p>Braces and clear aligners for all ages, built to straighten smiles with precision and care.</p>
+          </article>
+
+          <article class="service reveal">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="27" stroke="#cc8b86" stroke-width="0.8"/>
+              <path d="M20 32C20 26 24 22 28 22C32 22 36 26 36 32C36 36 32 38 28 38C24 38 20 36 20 32Z" stroke="#68b0ab" stroke-width="1.8"/>
+              <path d="M24 30Q28 26 32 30" stroke="#cc8b86" stroke-width="1.2"/>
+            </svg>
+            <div class="num">06</div>
+            <h3>Paediatric Dentistry</h3>
+            <p>Gentle, reassuring dental care for children that makes visits easier and habits stronger early on.</p>
+          </article>
+        </div>
       </div>
+    </section>
+
+    <section class="quote section" id="quote-section">
+      <div class="container quote-box reveal">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">A beautiful smile is a universal welcome — we make it possible with science, skill, and genuine care.</p>
+        <p class="quote-attr">— Dr. Jesna, BDS · Kollam, Kerala</p>
+      </div>
+    </section>
+
+    <section class="testimonials section" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom: 12px;">
+          <div class="title-wrap">
+            <p class="eyebrow">Patient Stories</p>
+            <h2 class="title">Smiles <em>Transformed</em></h2>
+          </div>
+        </div>
+
+        <div class="grid testimonials-grid">
+          <article class="testi reveal">
+            <div class="stars">★★★★★</div>
+            <p>"Dr. Jesna is incredibly gentle and thorough. My anxiety about dental visits completely disappeared after my first appointment here."</p>
+            <div class="author">Sreelakshmi R.</div>
+            <div class="loc">Kottarakkara, Kollam</div>
+          </article>
+
+          <article class="testi reveal">
+            <div class="stars">★★★★★</div>
+            <p>"The clinic is spotless, the staff are warm, and the treatment was painless. Finally found a dentist I trust completely."</p>
+            <div class="author">Arun Krishnan</div>
+            <div class="loc">Punalur, Kollam</div>
+          </article>
+
+          <article class="testi reveal">
+            <div class="stars">★★★★★</div>
+            <p>"My smile makeover was beyond what I imagined. Dr. Jesna listened to every concern and the result is stunning."</p>
+            <div class="author">Priya Mohan</div>
+            <div class="loc">Kalayapuram, Kollam</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location section" id="location">
+      <div class="container split location-grid">
+        <div class="info-card reveal">
+          <p class="eyebrow">Find Us</p>
+          <h2 class="title">Visit Our<br><em>Clinic</em></h2>
+
+          <div class="info-row" style="margin-top: 22px;">
+            <div class="icon">📍</div>
+            <div>
+              <div class="info-label">Address</div>
+              <div class="info-value">Dr. Jesna's Dental Care<br>Kalayapuram, Kottarakkara<br>Kollam District, Kerala — 691521</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="icon">🕐</div>
+            <div>
+              <div class="info-label">Clinic Hours</div>
+              <div class="info-value">Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: By Appointment</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="icon">📞</div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-value"><a href="tel:+919876543210">+91 98765 43210</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map card reveal">
+          <div class="map-inner"></div>
+          <div class="pin" aria-hidden="true"></div>
+          <div class="map-label">
+            <strong>Dr. Jesna's Dental Care</strong>
+            Kalayapuram, Kollam
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="book section" id="book">
+      <div class="container book-wrap reveal">
+        <p class="eyebrow">Ready to Begin?</p>
+        <h2 class="title" style="color:#fff;">Your Best Smile<br><em>Starts Here</em></h2>
+        <p class="lead" style="color: rgba(255,255,255,0.88); margin: 18px auto 28px;">
+          Book a consultation and get a treatment plan that’s actually built around comfort, clarity, and results.
+        </p>
+        <div class="hero-actions" style="justify-content: center;">
+          <a class="btn btn-primary" href="tel:+919876543210">Call Now</a>
+          <a class="btn btn-ghost" href="tel:+919876543210" style="background: rgba(255,255,255,0.18); color:#fff; border-color: rgba(255,255,255,0.2);">Book an Appointment</a>
+        </div>
+        <p class="book-phone">Or call us: <a href="tel:+919876543210">+91 98765 43210</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Dr. <span>Jesna's</span> Dental Care</div>
+      <div>Bringing life to your smile</div>
+      <div>© 2025 Dr. Jesna's Dental Care · Kollam, Kerala</div>
     </div>
-  </div>
-  <div class="map-visual reveal">
-    <canvas id="map-canvas"></canvas>
-  </div>
-</section>
+  </footer>
 
-<!-- BOOKING CTA -->
-<section id="book">
-  <div class="book-inner">
-    <p class="book-label">Ready to Begin?</p>
-    <h2 class="book-title">Your Best Smile<br><em>Starts Here</em></h2>
-    <a href="tel:+919876543210" class="book-btn">
-      Book an Appointment <span>→</span>
-    </a>
-    <p class="book-phone">Or call us: <a href="tel:+919876543210">+91 98765 43210</a></p>
-  </div>
-</section>
+  <script>
+    // Mobile menu
+    const nav = document.getElementById("nav");
+    const burger = document.getElementById("burger");
+    const navLinks = document.getElementById("navLinks");
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">Dr. <span>Jesna's</span> Dental Care</div>
-  <div class="footer-tagline">Bringing life to your smile</div>
-  <div class="footer-copy">© 2025 Dr. Jesna's Dental Care · Kollam, Kerala</div>
-</footer>
-
-<script>
-// ── CURSOR ──
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-function animCursor() {
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
-  rx += (mx - rx) * 0.15;
-  ry += (my - ry) * 0.15;
-  ring.style.left = rx + 'px';
-  ring.style.top = ry + 'px';
-  requestAnimationFrame(animCursor);
-}
-animCursor();
-document.querySelectorAll('a, button, .service-card, .testi-card').forEach(el => {
-  el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; });
-  el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; });
-});
-
-// ── MARQUEE ──
-const items = ['Dental Implants','Teeth Whitening','Orthodontics','Root Canal','Cosmetic Dentistry','Paediatric Care','Smile Designing','Crowns & Bridges','Veneers','Gum Treatment'];
-const track = document.getElementById('marqueeTrack');
-const doubled = [...items, ...items, ...items, ...items];
-doubled.forEach(t => {
-  const el = document.createElement('div');
-  el.className = 'marquee-item';
-  el.innerHTML = `<span class="marquee-dot"></span>${t}`;
-  track.appendChild(el);
-});
-
-// ── PARTICLE CANVAS ──
-(function() {
-  const c = document.getElementById('particle-canvas');
-  const ctx = c.getContext('2d');
-  let W, H, pts;
-  function resize() {
-    W = c.width = window.innerWidth;
-    H = c.height = window.innerHeight;
-    pts = Array.from({length: 60}, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random()-.5)*0.3, vy: (Math.random()-.5)*0.3,
-      r: Math.random()*1.5+0.5
-    }));
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  function draw() {
-    ctx.clearRect(0,0,W,H);
-    pts.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if(p.x<0) p.x=W; if(p.x>W) p.x=0;
-      if(p.y<0) p.y=H; if(p.y>H) p.y=0;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.fillStyle = 'rgba(201,168,76,0.5)';
-      ctx.fill();
+    burger.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", String(open));
     });
-    // draw connections
-    for(let i=0;i<pts.length;i++) {
-      for(let j=i+1;j<pts.length;j++) {
-        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
-        const d=Math.sqrt(dx*dx+dy*dy);
-        if(d<120) {
-          ctx.beginPath();
-          ctx.moveTo(pts[i].x, pts[i].y);
-          ctx.lineTo(pts[j].x, pts[j].y);
-          ctx.strokeStyle = `rgba(42,144,144,${0.12*(1-d/120)})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Marquee content
+    const track = document.getElementById("marqueeTrack");
+    const items = [
+      "Dental Implants",
+      "Teeth Whitening",
+      "Orthodontics",
+      "Root Canal",
+      "Cosmetic Dentistry",
+      "Paediatric Care",
+      "Smile Designing",
+      "Crowns & Bridges",
+      "Veneers",
+      "Gum Treatment"
+    ];
+    const doubled = [...items, ...items];
+    doubled.forEach(text => {
+      const el = document.createElement("div");
+      el.className = "marquee-item";
+      el.innerHTML = `<span class="dot"></span><span>${text}</span>`;
+      track.appendChild(el);
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
-      }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Tiny desktop-only hover tilt; disabled on touch screens
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (canHover) {
+      document.querySelectorAll(".service, .card, .testi").forEach(card => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `translateY(-3px) perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 4}deg)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
     }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-// ── HERO 3D TEETH CANVAS ──
-(function() {
-  const c = document.getElementById('teeth-canvas');
-  const ctx = c.getContext('2d');
-  c.width = window.innerWidth;
-  c.height = window.innerHeight;
-  window.addEventListener('resize', () => { c.width = window.innerWidth; c.height = window.innerHeight; });
-
-  // Create floating tooth silhouettes
-  const teeth = Array.from({length: 18}, (_, i) => ({
-    x: Math.random() * c.width,
-    y: Math.random() * c.height,
-    size: Math.random() * 40 + 20,
-    speed: Math.random() * 0.4 + 0.1,
-    phase: Math.random() * Math.PI * 2,
-    opacity: Math.random() * 0.06 + 0.02,
-    rotSpeed: (Math.random()-.5) * 0.005
-  }));
-
-  let t = 0;
-  function drawTooth(x, y, size, rot, opacity) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.globalAlpha = opacity;
-    ctx.strokeStyle = '#c9a84c';
-    ctx.lineWidth = 1;
-    ctx.fillStyle = 'rgba(201,168,76,0.05)';
-    ctx.beginPath();
-    // tooth shape
-    const h = size, w = size * 0.7;
-    ctx.moveTo(0, -h*0.5);
-    ctx.bezierCurveTo(w*0.5, -h*0.5, w*0.6, -h*0.1, w*0.5, h*0.1);
-    ctx.bezierCurveTo(w*0.5, h*0.35, w*0.3, h*0.5, 0, h*0.5);
-    ctx.bezierCurveTo(-w*0.3, h*0.5, -w*0.5, h*0.35, -w*0.5, h*0.1);
-    ctx.bezierCurveTo(-w*0.6, -h*0.1, -w*0.5, -h*0.5, 0, -h*0.5);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function frame() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    t += 0.005;
-    teeth.forEach(tooth => {
-      tooth.y -= tooth.speed;
-      tooth.phase += 0.01;
-      if(tooth.y < -60) tooth.y = c.height + 60;
-      const wobbleX = tooth.x + Math.sin(tooth.phase) * 30;
-      drawTooth(wobbleX, tooth.y, tooth.size, t * tooth.rotSpeed * 10, tooth.opacity);
-    });
-    requestAnimationFrame(frame);
-  }
-  frame();
-})();
-
-// ── 3D ROTATING TOOTH (about section) ──
-(function() {
-  const c = document.getElementById('tooth3d');
-  const ctx = c.getContext('2d');
-  const parent = c.parentElement;
-  function resize() {
-    c.width = parent.offsetWidth;
-    c.height = parent.offsetHeight;
-  }
-  resize();
-  new ResizeObserver(resize).observe(parent);
-
-  let angle = 0;
-  function draw() {
-    const W = c.width, H = c.height;
-    ctx.clearRect(0,0,W,H);
-    angle += 0.008;
-
-    const cx = W/2, cy = H/2;
-    const scale = Math.min(W,H) * 0.35;
-    const scaleX = Math.cos(angle) * scale;
-
-    // Glow
-    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, scale*1.5);
-    grad.addColorStop(0, 'rgba(26,107,107,0.15)');
-    grad.addColorStop(1, 'transparent');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0,0,W,H);
-
-    // Draw 3D-looking tooth using perspective projection
-    const layers = 12;
-    for(let l = layers; l >= 0; l--) {
-      const t = l / layers;
-      const zOff = (l - layers/2) * 8;
-      const perspective = 400 / (400 + zOff * Math.sin(angle * 0.3));
-      const sz = scale * perspective;
-      const sx = Math.cos(angle) * sz;
-      const sy = sz;
-      const brightness = 0.3 + t * 0.7;
-      const alpha = l === 0 ? 0.9 : 0.05 + t * 0.08;
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.beginPath();
-      ctx.moveTo(0, -sy * 0.5);
-      ctx.bezierCurveTo(sx*0.5, -sy*0.5, sx*0.6, -sy*0.1, sx*0.5, sy*0.1);
-      ctx.bezierCurveTo(sx*0.5, sy*0.35, sx*0.3, sy*0.5, 0, sy*0.5);
-      ctx.bezierCurveTo(-sx*0.3, sy*0.5, -sx*0.5, sy*0.35, -sx*0.5, sy*0.1);
-      ctx.bezierCurveTo(-sx*0.6, -sy*0.1, -sx*0.5, -sy*0.5, 0, -sy*0.5);
-
-      if(l === 0) {
-        ctx.fillStyle = `rgba(26,107,107,${alpha})`;
-        ctx.fill();
-        ctx.strokeStyle = `rgba(201,168,76,0.6)`;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      } else {
-        ctx.strokeStyle = `rgba(42,144,144,${alpha})`;
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // Inner detail
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.globalAlpha = 0.4;
-    ctx.beginPath();
-    const iscale = Math.abs(scaleX) * 0.4;
-    ctx.arc(0, -scale*0.05, iscale * 0.25, 0, Math.PI*2);
-    ctx.strokeStyle = '#c9a84c';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.restore();
-
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-// ── MAP CANVAS ──
-(function() {
-  const c = document.getElementById('map-canvas');
-  const ctx = c.getContext('2d');
-  const p = c.parentElement;
-  c.width = p.offsetWidth;
-  c.height = p.offsetHeight;
-
-  const W = c.width, H = c.height;
-  let t = 0;
-
-  function draw() {
-    ctx.clearRect(0,0,W,H);
-    t += 0.02;
-
-    // Dark map bg
-    ctx.fillStyle = '#091414';
-    ctx.fillRect(0,0,W,H);
-
-    // Grid
-    ctx.strokeStyle = 'rgba(42,144,144,0.15)';
-    ctx.lineWidth = 1;
-    for(let x=0; x<W; x+=40) {
-      ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
-    }
-    for(let y=0; y<H; y+=40) {
-      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
-    }
-
-    // Roads
-    ctx.strokeStyle = 'rgba(42,144,144,0.3)';
-    ctx.lineWidth = 2;
-    [[0, H*0.4, W, H*0.5],[W*0.35, 0, W*0.4, H],[0, H*0.7, W, H*0.65],
-     [W*0.6, 0, W*0.55, H],[0, H*0.2, W*0.4, H*0.4],[W*0.4, H*0.4, W, H*0.7]].forEach(r => {
-      ctx.beginPath(); ctx.moveTo(r[0],r[1]); ctx.lineTo(r[2],r[3]); ctx.stroke();
-    });
-
-    // Center pin
-    const px = W*0.45, py = H*0.45;
-    const pulse = (Math.sin(t) + 1) / 2;
-
-    // Pulse rings
-    [1, 1.6, 2.2].forEach((s, i) => {
-      const phase = (pulse + i * 0.33) % 1;
-      ctx.beginPath();
-      ctx.arc(px, py, 30 * s * phase, 0, Math.PI*2);
-      ctx.strokeStyle = `rgba(201,168,76,${0.4 * (1-phase)})`;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    });
-
-    // Pin base
-    const pinGrad = ctx.createRadialGradient(px, py, 0, px, py, 20);
-    pinGrad.addColorStop(0, '#c9a84c');
-    pinGrad.addColorStop(1, 'rgba(201,168,76,0.2)');
-    ctx.beginPath();
-    ctx.arc(px, py, 10, 0, Math.PI*2);
-    ctx.fillStyle = pinGrad;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(px, py, 10, 0, Math.PI*2);
-    ctx.strokeStyle = '#c9a84c';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Pin dot
-    ctx.beginPath();
-    ctx.arc(px, py, 3, 0, Math.PI*2);
-    ctx.fillStyle = '#0d1a1a';
-    ctx.fill();
-
-    // Label
-    ctx.fillStyle = '#091414';
-    ctx.fillRect(px+16, py-22, 170, 40);
-    ctx.strokeStyle = 'rgba(201,168,76,0.3)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(px+16, py-22, 170, 40);
-    ctx.fillStyle = '#c9a84c';
-    ctx.font = '600 11px DM Sans, sans-serif';
-    ctx.fillText("Dr. Jesna's Dental Care", px+24, py-5);
-    ctx.fillStyle = 'rgba(245,240,232,0.4)';
-    ctx.font = '10px DM Sans, sans-serif';
-    ctx.fillText('Kalayapuram, Kollam', px+24, py+12);
-
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-// ── SCROLL REVEAL ──
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if(e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), 80);
-      observer.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-reveals.forEach(r => observer.observe(r));
-
-// ── TILT 3D CARDS ──
-document.querySelectorAll('.tilt-card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(800px) rotateY(${x*12}deg) rotateX(${-y*8}deg) scale(1.02)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
-});
-
-// ── PARALLAX QUOTE ──
-window.addEventListener('scroll', () => {
-  const qSection = document.getElementById('quote-section');
-  if(!qSection) return;
-  const rect = qSection.getBoundingClientRect();
-  const progress = -rect.top / window.innerHeight;
-  const inner = qSection.querySelector('.quote-inner');
-  if(inner) inner.style.transform = `translateY(${progress * 40}px)`;
-});
-</script>
+  </script>
 </body>
 </html>
