@@ -4,1074 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Jesna's Dental Care — Bringing Life to Your Smile</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "DM Sans", sans-serif;
-      background: var(--eggshell);
-      color: #21403d;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
 
-    :root{
-      --eggshell: #faf3dd;
-      --tea-green: #c8d5b9;
-      --muted-teal: #8fc0a9;
-      --tropical-teal: #68b0ab;
-      --dusty-rose: #cc8b86;
-
-      --bg: #faf3dd;
-      --surface: rgba(250, 243, 221, 0.8);
-      --surface-2: rgba(143, 192, 169, 0.12);
-      --surface-3: rgba(104, 176, 171, 0.12);
-      --text: #23413e;
-      --muted: rgba(35, 65, 62, 0.72);
-      --line: rgba(35, 65, 62, 0.12);
-      --shadow: 0 18px 55px rgba(35, 65, 62, 0.10);
-      --shadow-2: 0 24px 70px rgba(204, 139, 134, 0.16);
-    }
-
-    a { color: inherit; }
-    img, svg { display: block; max-width: 100%; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-
-    .container {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    .section {
-      position: relative;
-      padding: 96px 0;
-    }
-
-    .eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--dusty-rose);
-      margin-bottom: 16px;
-      font-weight: 700;
-    }
-
-    .title {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 300;
-      line-height: 0.95;
-      color: var(--text);
-      font-size: clamp(2.4rem, 6vw, 5.2rem);
-      letter-spacing: -0.03em;
-    }
-
-    .title em { color: var(--tropical-teal); font-style: italic; }
-
-    .lead {
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.8;
-      max-width: 62ch;
-    }
-
-    /* NAV */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(14px);
-      background: rgba(250, 243, 221, 0.84);
-      border-bottom: 1px solid rgba(35, 65, 62, 0.08);
-    }
-
-    .nav-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--tropical-teal), var(--dusty-rose));
-      box-shadow: var(--shadow);
-      position: relative;
-      flex: 0 0 auto;
-    }
-
-    .brand-mark::before {
-      content: "";
-      position: absolute;
-      inset: 10px 12px 11px 12px;
-      border: 1.5px solid rgba(250, 243, 221, 0.92);
-      border-top-left-radius: 18px;
-      border-top-right-radius: 18px;
-      border-bottom-left-radius: 10px;
-      border-bottom-right-radius: 10px;
-      transform: rotate(-8deg);
-    }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    .brand-text strong {
-      display: block;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-top: 3px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover { color: var(--dusty-rose); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border: 0;
-      border-radius: 999px;
-      padding: 14px 20px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.86rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--tropical-teal), var(--dusty-rose));
-      color: #fff;
-      box-shadow: var(--shadow-2);
-    }
-
-    .btn-primary:hover { transform: translateY(-1px); }
-
-    .btn-ghost {
-      background: rgba(104, 176, 171, 0.10);
-      color: var(--text);
-      border: 1px solid rgba(35, 65, 62, 0.10);
-    }
-
-    .burger {
-      display: none;
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      border: 1px solid rgba(35, 65, 62, 0.12);
-      background: rgba(255,255,255,0.32);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .burger span,
-    .burger span::before,
-    .burger span::after {
-      content: "";
-      display: block;
-      width: 18px;
-      height: 2px;
-      border-radius: 999px;
-      background: var(--text);
-      position: relative;
-      transition: transform 0.2s ease, top 0.2s ease, opacity 0.2s ease;
-    }
-
-    .burger span::before { position: absolute; top: -6px; left: 0; }
-    .burger span::after { position: absolute; top: 6px; left: 0; }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 56px 0 28px;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(104,176,171,0.17) 0, transparent 32%),
-        radial-gradient(circle at 80% 20%, rgba(204,139,134,0.18) 0, transparent 30%),
-        linear-gradient(180deg, #faf3dd 0%, #f7edd1 100%);
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(28px);
-      pointer-events: none;
-    }
-
-    .hero::before {
-      width: 280px;
-      height: 280px;
-      background: rgba(143, 192, 169, 0.14);
-      left: -60px;
-      top: 120px;
-    }
-
-    .hero::after {
-      width: 360px;
-      height: 360px;
-      background: rgba(204, 139, 134, 0.12);
-      right: -120px;
-      bottom: -120px;
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-      min-height: calc(100vh - 76px);
-      padding: 36px 0 72px;
-    }
-
-    .hero-copy {
-      max-width: 700px;
-    }
-
-    .hero-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(3.6rem, 10vw, 7.8rem);
-      line-height: 0.9;
-      font-weight: 300;
-      color: var(--text);
-      letter-spacing: -0.04em;
-      margin-bottom: 18px;
-    }
-
-    .hero-title em {
-      display: block;
-      color: var(--tropical-teal);
-      font-style: italic;
-    }
-
-    .hero-sub {
-      font-size: 1.04rem;
-      line-height: 1.75;
-      color: var(--muted);
-      max-width: 56ch;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .pill {
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.42);
-      border: 1px solid rgba(35, 65, 62, 0.08);
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .hero-visual {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 420px;
-    }
-
-    .hero-card {
-      width: min(100%, 430px);
-      aspect-ratio: 1/1;
-      border-radius: 34px;
-      background:
-        linear-gradient(145deg, rgba(255,255,255,0.60), rgba(143,192,169,0.10)),
-        linear-gradient(180deg, rgba(250,243,221,0.94), rgba(250,243,221,0.82));
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(35, 65, 62, 0.10);
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: 16px;
-      border-radius: 26px;
-      border: 1px dashed rgba(35, 65, 62, 0.10);
-    }
-
-    .tooth-graphic {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .tooth-graphic svg {
-      width: min(72%, 280px);
-      height: auto;
-      filter: drop-shadow(0 18px 30px rgba(35,65,62,0.10));
-    }
-
-    .hero-card-badge {
-      position: absolute;
-      left: 22px;
-      bottom: 22px;
-      background: rgba(250,243,221,0.8);
-      border: 1px solid rgba(35, 65, 62, 0.10);
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 0.78rem;
-      color: var(--text);
-      box-shadow: var(--shadow);
-      font-weight: 600;
-    }
-
-    .hero-card-badge strong { color: var(--dusty-rose); }
-
-    /* MARQUEE */
-    .marquee {
-      overflow: hidden;
-      border-top: 1px solid rgba(35, 65, 62, 0.08);
-      border-bottom: 1px solid rgba(35, 65, 62, 0.08);
-      background: rgba(104,176,171,0.07);
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 28s linear infinite;
-    }
-
-    .marquee-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 18px 22px;
-      white-space: nowrap;
-      color: var(--muted);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.06em;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--dusty-rose);
-      box-shadow: 0 0 0 6px rgba(204,139,134,0.12);
-      flex: 0 0 auto;
-    }
-
-    /* ABOUT */
-    .about {
-      background: linear-gradient(180deg, #faf3dd 0%, #f7eed7 100%);
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .card {
-      border-radius: 28px;
-      background: rgba(255,255,255,0.46);
-      border: 1px solid rgba(35, 65, 62, 0.10);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .about-copy {
-      padding: 10px 2px;
-    }
-
-    .stats {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .stat {
-      padding: 22px;
-      border-radius: 22px;
-      background: rgba(143,192,169,0.14);
-      border: 1px solid rgba(35,65,62,0.08);
-    }
-
-    .stat strong {
-      display: block;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2.8rem;
-      line-height: 1;
-      color: var(--text);
-      font-weight: 400;
-      margin-bottom: 8px;
-    }
-
-    .stat span {
-      display: block;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .about-visual {
-      min-height: 420px;
-      position: relative;
-      padding: 28px;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(104,176,171,0.16), transparent 34%),
-        radial-gradient(circle at 70% 70%, rgba(204,139,134,0.18), transparent 38%),
-        linear-gradient(145deg, rgba(104,176,171,0.12), rgba(250,243,221,0.78));
-    }
-
-    .about-figure {
-      height: 100%;
-      min-height: 360px;
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-
-    .about-figure .ring {
-      position: absolute;
-      inset: 18%;
-      border-radius: 50%;
-      border: 1px dashed rgba(35,65,62,0.12);
-    }
-
-    .about-figure .halo {
-      position: absolute;
-      inset: 24%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(250,243,221,0.92) 0%, rgba(250,243,221,0.10) 68%, transparent 70%);
-      box-shadow: inset 0 0 0 1px rgba(35,65,62,0.08);
-    }
-
-    .about-figure svg {
-      width: min(70%, 300px);
-      z-index: 1;
-      filter: drop-shadow(0 24px 35px rgba(35,65,62,0.14));
-    }
-
-    .badge {
-      position: absolute;
-      left: 22px;
-      bottom: 22px;
-      padding: 12px 16px;
-      border-radius: 999px;
-      background: rgba(250,243,221,0.86);
-      border: 1px solid rgba(35,65,62,0.10);
-      color: var(--text);
-      font-style: italic;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1rem;
-      box-shadow: var(--shadow);
-    }
-
-    /* SERVICES */
-    .services {
-      background: linear-gradient(180deg, #f7eed7 0%, #f4e7c7 100%);
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 18px;
-      margin-bottom: 30px;
-    }
-
-    .section-head .title-wrap {
-      max-width: 760px;
-    }
-
-    .count {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(4rem, 10vw, 7rem);
-      line-height: 0.8;
-      color: rgba(35,65,62,0.08);
-      font-weight: 400;
-      user-select: none;
-    }
-
-    .grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .services-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .service {
-      padding: 28px;
-      background: rgba(250,243,221,0.9);
-      border: 1px solid rgba(35,65,62,0.10);
-      border-radius: 26px;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-      min-height: 250px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .service:hover { transform: translateY(-3px); border-color: rgba(204,139,134,0.30); }
-
-    .service::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--muted-teal), var(--dusty-rose));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
-
-    .service:hover::after { transform: scaleX(1); }
-
-    .service svg {
-      width: 58px;
-      height: 58px;
-      margin-bottom: 22px;
-    }
-
-    .service .num {
-      color: var(--dusty-rose);
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      font-weight: 700;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .service h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.7rem;
-      line-height: 1.05;
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .service p {
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 0.94rem;
-    }
-
-    /* QUOTE */
-    .quote {
-      background:
-        linear-gradient(180deg, rgba(104,176,171,0.10), rgba(204,139,134,0.08)),
-        linear-gradient(180deg, #f4e7c7 0%, #faf3dd 100%);
-    }
-
-    .quote-box {
-      max-width: 1000px;
-      margin: 0 auto;
-      text-align: center;
-      padding: 8px 0;
-    }
-
-    .quote-mark {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(5rem, 12vw, 8rem);
-      line-height: 0.5;
-      color: var(--dusty-rose);
-      opacity: 0.4;
-      margin-bottom: 10px;
-    }
-
-    .quote-text {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.9rem, 4.8vw, 3.8rem);
-      font-style: italic;
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    .quote-attr {
-      margin-top: 24px;
-      font-size: 0.75rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--dusty-rose);
-      font-weight: 700;
-    }
-
-    /* TESTIMONIALS */
-    .testimonials {
-      background: linear-gradient(180deg, #faf3dd 0%, #f6edd2 100%);
-    }
-
-    .testimonials-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-top: 30px;
-    }
-
-    .testi {
-      padding: 26px;
-      background: rgba(255,255,255,0.45);
-      border: 1px solid rgba(35,65,62,0.10);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      min-height: 220px;
-    }
-
-    .stars {
-      color: var(--dusty-rose);
-      letter-spacing: 0.18em;
-      font-size: 0.88rem;
-      margin-bottom: 18px;
-      font-weight: 700;
-    }
-
-    .testi p {
-      color: var(--text);
-      line-height: 1.8;
-      font-size: 0.97rem;
-      margin-bottom: 20px;
-    }
-
-    .author {
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: var(--tropical-teal);
-    }
-
-    .loc {
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    /* LOCATION */
-    .location {
-      background: linear-gradient(180deg, #f6edd2 0%, #f4e7c7 100%);
-    }
-
-    .location-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-
-    .info-card {
-      padding: 28px;
-      background: rgba(250,243,221,0.9);
-      border: 1px solid rgba(35,65,62,0.10);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .info-row {
-      display: flex;
-      gap: 14px;
-      padding: 18px 0;
-      border-top: 1px solid rgba(35,65,62,0.08);
-    }
-
-    .info-row:first-of-type { border-top: 0; padding-top: 0; }
-
-    .icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: rgba(143,192,169,0.18);
-      border: 1px solid rgba(35,65,62,0.08);
-      flex: 0 0 auto;
-      font-size: 1rem;
-    }
-
-    .info-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
-
-    .info-value {
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    .map {
-      min-height: 360px;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(104,176,171,0.18), rgba(204,139,134,0.12)),
-        rgba(250,243,221,0.8);
-    }
-
-    .map-inner {
-      position: absolute;
-      inset: 22px;
-      border-radius: 24px;
-      border: 1px solid rgba(35,65,62,0.10);
-      background:
-        linear-gradient(rgba(35,65,62,0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(35,65,62,0.08) 1px, transparent 1px);
-      background-size: 40px 40px;
-      background-color: rgba(250,243,221,0.60);
-    }
-
-    .pin {
-      position: absolute;
-      left: 46%;
-      top: 48%;
-      width: 18px;
-      height: 18px;
-      background: var(--dusty-rose);
-      border-radius: 50%;
-      box-shadow: 0 0 0 12px rgba(204,139,134,0.14), 0 0 0 24px rgba(204,139,134,0.08);
-    }
-
-    .map-label {
-      position: absolute;
-      left: calc(46% + 28px);
-      top: calc(48% - 14px);
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: rgba(250,243,221,0.92);
-      border: 1px solid rgba(35,65,62,0.10);
-      color: var(--text);
-      box-shadow: var(--shadow);
-      font-size: 0.84rem;
-      max-width: 220px;
-    }
-
-    .map-label strong {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--dusty-rose);
-    }
-
-    /* BOOK */
-    .book {
-      background:
-        radial-gradient(circle at 25% 20%, rgba(250,243,221,0.30), transparent 34%),
-        linear-gradient(135deg, var(--muted-teal), var(--tropical-teal));
-      color: #fff;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .book .eyebrow,
-    .book .lead,
-    .book .title {
-      color: #fff;
-    }
-
-    .book .eyebrow { color: rgba(255,255,255,0.82); }
-
-    .book-wrap {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    .book .btn-primary {
-      background: #faf3dd;
-      color: var(--text);
-      box-shadow: 0 20px 50px rgba(35,65,62,0.14);
-    }
-
-    .book-phone {
-      margin-top: 22px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.3rem;
-      font-style: italic;
-      color: rgba(255,255,255,0.88);
-    }
-
-    .book-phone a {
-      color: #fff;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(255,255,255,0.45);
-    }
-
-    /* FOOTER */
-    .footer {
-      padding: 26px 0 34px;
-      border-top: 1px solid rgba(35,65,62,0.08);
-      background: #faf3dd;
-    }
-
-    .footer-inner {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .footer-brand {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.05rem;
-      color: var(--text);
-      letter-spacing: 0.06em;
-    }
-
-    .footer-brand span { color: var(--dusty-rose); }
-
-    /* REVEAL */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ANIMATIONS */
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* MOBILE */
-    @media (max-width: 980px) {
-      .hero-grid,
-      .split,
-      .location-grid,
-      .services-grid,
-      .testimonials-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-grid {
-        min-height: auto;
-        padding: 22px 0 52px;
-        gap: 24px;
-      }
-
-      .hero-visual {
-        min-height: 340px;
-      }
-
-      .section-head {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .count { display: none; }
-    }
-
-    @media (max-width: 760px) {
-      .section {
-        padding: 72px 0;
-      }
-
-      .nav-links,
-      .nav-actions .btn-ghost {
-        display: none;
-      }
-
-      .burger {
-        display: inline-flex;
-      }
-
-      .nav.open .nav-links {
-        display: flex;
-        position: absolute;
-        left: 16px;
-        right: 16px;
-        top: 76px;
-        padding: 16px;
-        border-radius: 24px;
-        background: rgba(250,243,221,0.98);
-        border: 1px solid rgba(35,65,62,0.10);
-        box-shadow: var(--shadow);
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .nav.open .nav-links a {
-        display: block;
-        width: 100%;
-        padding: 8px 0;
-      }
-
-      .hero {
-        padding-top: 28px;
-      }
-
-      .hero-title {
-        font-size: clamp(3rem, 13vw, 4.6rem);
-      }
-
-      .hero-sub {
-        font-size: 0.96rem;
-      }
-
-      .hero-card {
-        aspect-ratio: 4 / 3;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .service {
-        min-height: auto;
-      }
-
-      .service h3 {
-        font-size: 1.5rem;
-      }
-
-      .map-label {
-        left: 18px;
-        right: 18px;
-        top: auto;
-        bottom: 18px;
-        max-width: none;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .brand-text strong {
-        font-size: 1.32rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container,
-      .nav-inner,
-      .footer-inner {
-        width: min(100% - 24px, 1180px);
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-      }
-
-      .hero-meta {
-        gap: 8px;
-      }
-
-      .pill {
-        font-size: 0.74rem;
-      }
-
-      .marquee-item {
-        padding: 16px 18px;
-        font-size: 1rem;
-      }
-
-      .info-row {
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .marquee-track { animation: none; }
-      .reveal { transition: none; transform: none; opacity: 1; }
-      * { scroll-behavior: auto !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="#hero" aria-label="Dr. Jesna's Dental Care home">
-        <div class="brand-mark" aria-hidden="true"></div>
+        <img src="assets/site-images/logo.jpg" alt="Dr. Jesna's logo" class="brand-mark">
         <div class="brand-text">
           <strong>Dr. Jesna's</strong>
           <span>Dental Care</span>
@@ -1098,7 +43,7 @@
     <section class="hero section" id="hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <p class="eyebrow">Kollam · Kerala · Est. 2018</p>
+          <p class="eyebrow">Mylom · Kalayapuram</p>
           <h1 class="hero-title">Bringing Life<br><em>To Your Smile</em></h1>
           <p class="hero-sub">
             Advanced dental care with a gentle touch, designed for comfort, clarity, and a calm patient experience.
@@ -1118,44 +63,21 @@
 
         <div class="hero-visual reveal">
           <div class="hero-card">
-            <div class="tooth-graphic" aria-hidden="true">
-              <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#68b0ab"/>
-                    <stop offset="100%" stop-color="#cc8b86"/>
-                  </linearGradient>
-                  <radialGradient id="g2" cx="50%" cy="40%" r="60%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-                    <stop offset="100%" stop-color="#faf3dd" stop-opacity="0.15"/>
-                  </radialGradient>
-                </defs>
-                <circle cx="150" cy="150" r="118" fill="url(#g2)" />
-                <circle cx="150" cy="150" r="128" stroke="url(#g1)" stroke-width="4" stroke-dasharray="7 10" opacity="0.35"/>
-                <path d="M150 62
-                         C190 62 221 90 221 133
-                         C221 170 208 182 204 208
-                         C200 231 191 245 176 245
-                         C165 245 159 233 155 221
-                         C152 212 150 203 150 196
-                         C150 203 148 212 145 221
-                         C141 233 135 245 124 245
-                         C109 245 100 231 96 208
-                         C92 182 79 170 79 133
-                         C79 90 110 62 150 62Z"
-                      fill="#faf3dd" stroke="url(#g1)" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M103 131 C116 114 134 108 150 108 C166 108 184 114 197 131" stroke="#8fc0a9" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="150" cy="96" r="9" fill="#cc8b86" opacity="0.95"/>
-              </svg>
+            <div class="tooth-graphic">
+              <img src="assets/site-images/tooth.jpg" alt="Dental care illustration" class="tooth-img">
             </div>
-            <div class="hero-card-badge">Patient comfort <strong>first</strong></div>
+
+              <div class="hero-quote">
+                Every smile deserves thoughtful care.
+              </div>
+
           </div>
         </div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack"></div>
+    <div class="carousel" aria-hidden="true">
+      <div class="carousel-track" id="carouselTrack"></div>
     </div>
 
     <section class="about section" id="about">
@@ -1343,6 +265,43 @@
       </div>
     </section>
 
+
+    <section class="gallery section" id="gallery">
+  <div class="container">
+    
+    <div class="section-head reveal">
+      <div class="title-wrap">
+        <p class="eyebrow">Our Work</p>
+        <h2 class="title">Clinic <em>Gallery</em></h2>
+      </div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="assets/gallery/1.jpg" alt="Dental clinic">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="assets/gallery/2.jpg" alt="Treatment room">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="assets/gallery/3.jpg" alt="Dental tools">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="assets/gallery/4.jpg" alt="Smile transformation">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="assets/gallery/5.jpg" alt="Patient care">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="assets/gallery/6.jpg" alt="Clinic interior">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
     <section class="location section" id="location">
       <div class="container split location-grid">
         <div class="info-card reveal">
@@ -1374,21 +333,37 @@
           </div>
         </div>
 
-        <div class="map card reveal">
-          <div class="map-inner"></div>
-          <div class="pin" aria-hidden="true"></div>
-          <div class="map-label">
-            <strong>Dr. Jesna's Dental Care</strong>
-            Kalayapuram, Kollam
-          </div>
-        </div>
+<div class="map card reveal">
+
+  <iframe 
+    src="https://www.google.com/maps?q=9.0549375,76.7695781&z=17&output=embed"
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen 
+    loading="lazy">
+  </iframe>
+
+  <!-- 👇 Button OUTSIDE iframe -->
+  <a 
+    href="https://www.google.com/maps/place/Dr.+Jesna's+Dental+Care/@9.0549375,76.6933604,13z/data=!4m10!1m2!2m1!1sdr+jesna+dental+clinic!3m6!1s0x3b060dec1c026dcb:0x420778f8f6c33383!8m2!3d9.0549375!4d76.7695781!15sChZkciBqZXNuYSBkZW50YWwgY2xpbmljWhgiFmRyIGplc25hIGRlbnRhbCBjbGluaWOSAQ1kZW50YWxfY2xpbmljmgEkQ2hkRFNVaE5NRzluUzBWSlEwRm5TVU53ZFdGbFFqSm5SUkFC4AEA-gEECAAQSA!16s%2Fg%2F11shkbxqn8?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D"
+    target="_blank"
+    class="btn btn-primary map-btn"
+  >
+    Open in Google Maps
+  </a>
+
+</div>
       </div>
     </section>
+
+
 
     <section class="book section" id="book">
       <div class="container book-wrap reveal">
         <p class="eyebrow">Ready to Begin?</p>
-        <h2 class="title" style="color:#fff;">Your Best Smile<br><em>Starts Here</em></h2>
+        <h2 class="title" style="color:#fff;">Your Best Smile<br></h2>
+        <h2 class="title" style="color:#fff;">Starts Here<br></h2>
         <p class="lead" style="color: rgba(255,255,255,0.88); margin: 18px auto 28px;">
           Book a consultation and get a treatment plan that’s actually built around comfort, clarity, and results.
         </p>
@@ -1403,80 +378,25 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-brand">Dr. <span>Jesna's</span> Dental Care</div>
-      <div>Bringing life to your smile</div>
-      <div>© 2025 Dr. Jesna's Dental Care · Kollam, Kerala</div>
+  <div class="footer-brand">Dr. <span>Jesna's</span> Dental Care</div>
+  <div>Bringing life to your smile</div>
+
+  <!-- 👇 ADD HERE -->
+  <a href="https://elevate-edge-2026.vercel.app/" target="_blank" class="footer-dev">
+    <div class="footer-brand-box">
+      <img src="assets/elevate-logo.png" class="brand-logo" />
+      <div>
+        <div class="brand-title">Elevate Edge</div>
+        <div class="brand-sub">CRAFTED DIGITAL EXPERIENCES</div>
+      </div>
     </div>
+  </a>
+
+  <div>© 2025 Dr. Jesna's Dental Care · Kollam, Kerala</div>
+</div>
+
   </footer>
 
-  <script>
-    // Mobile menu
-    const nav = document.getElementById("nav");
-    const burger = document.getElementById("burger");
-    const navLinks = document.getElementById("navLinks");
-
-    burger.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      burger.setAttribute("aria-expanded", String(open));
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        burger.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // Marquee content
-    const track = document.getElementById("marqueeTrack");
-    const items = [
-      "Dental Implants",
-      "Teeth Whitening",
-      "Orthodontics",
-      "Root Canal",
-      "Cosmetic Dentistry",
-      "Paediatric Care",
-      "Smile Designing",
-      "Crowns & Bridges",
-      "Veneers",
-      "Gum Treatment"
-    ];
-    const doubled = [...items, ...items];
-    doubled.forEach(text => {
-      const el = document.createElement("div");
-      el.className = "marquee-item";
-      el.innerHTML = `<span class="dot"></span><span>${text}</span>`;
-      track.appendChild(el);
-    });
-
-    // Reveal on scroll
-    const revealEls = document.querySelectorAll(".reveal");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    revealEls.forEach(el => observer.observe(el));
-
-    // Tiny desktop-only hover tilt; disabled on touch screens
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (canHover) {
-      document.querySelectorAll(".service, .card, .testi").forEach(card => {
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `translateY(-3px) perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 4}deg)`;
-        });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      });
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
